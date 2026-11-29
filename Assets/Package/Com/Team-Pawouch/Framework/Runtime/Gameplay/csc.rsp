@@ -1,0 +1,13 @@
+﻿# Options
+
+-langVersion:12
+-nullable:enable
+-checked
+
+# References
+
+-r:Newtonsoft.Json.dll
+-r:Microsoft.CodeAnalysis
+-r:Microsoft.CodeAnalysis.CSharp
+-r:Microsoft.CSharp
+-r:Mono.CSharp
