@@ -1,3 +1,4 @@
 ﻿{
-  "name": "Package.Com.Team-Pawouch.Framework.Runtime.Kernel"
+  "name": "Package.Com.Team-Pawouch.Framework.Runtime.Kernel",
+  "rootNamespace": "TPF.Kernel"
 }

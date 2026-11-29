@@ -1,3 +1,4 @@
 ﻿{
-  "name": "Package.Com.Team-Pawouch.Framework.Runtime.Data"
+  "name": "Package.Com.Team-Pawouch.Framework.Runtime.Data",
+  "rootNamespace": "TPF.Data"
 }

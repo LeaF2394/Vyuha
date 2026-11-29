@@ -1,0 +1,13 @@
+﻿{
+  "name": "Package.Com.Team-Pawouch.Framework.Editor",
+  "rootNamespace": "TPF.Editor",
+  "includePlatforms": [
+    "Editor"
+  ],
+  "references": [
+    "Package.Com.Team-Pawouch.Framework.Runtime.Core",
+    "Package.Com.Team-Pawouch.Framework.Runtime.Data",
+    "Package.Com.Team-Pawouch.Framework.Runtime.Gameplay",
+    "Package.Com.Team-Pawouch.Framework.Runtime.Kernel"
+  ]
+}

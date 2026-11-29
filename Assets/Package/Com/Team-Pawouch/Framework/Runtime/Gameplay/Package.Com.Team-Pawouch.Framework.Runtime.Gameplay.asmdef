@@ -1,3 +1,4 @@
 ﻿{
-  "name": "Package.Com.Team-Pawouch.Framework.Runtime.Gameplay"
+  "name": "Package.Com.Team-Pawouch.Framework.Runtime.Gameplay",
+  "rootNamespace": "TPF.Gameplay"
 }
