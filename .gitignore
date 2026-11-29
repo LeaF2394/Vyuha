@@ -23,10 +23,6 @@
 /[Uu]ser[Ss]ettings/
 *.log
 
-# Team Pawouch
-/[Aa]ssets/[Rr]es/
-/[Aa]ssets/[Ss]ettings/
-
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
 *.blend1
 *.blend1.meta
