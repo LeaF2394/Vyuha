@@ -1,80 +1,81 @@
-# BundleBuilder API 文档
+# BundleBuilder API
 
-## 概述
+## Overview
 
-`TPF.Editor.BundleBuilder` 是 Editor 1.1 新增的公开类。当前版本为 **空实现**：类体内只有空白字符，没有字段、属性、方法、事件、嵌套类型、特性，也没有
-`using` 指令。本页按源码如实记录其可见面与编译前提，不对未来功能作承诺。
+`TPF.Editor.BundleBuilder` is a public class introduced in **Editor 1.1** and unchanged in **Editor 1.2**. It remains an **empty implementation**: the class body contains only whitespace, with no fields, properties, methods, events, nested types, attributes or `using` directives. This page records the visible surface and compile prerequisites exactly as the source stands — it makes no promises about future features.
 
-| 项目        | 内容                                          |
-|-------------|-----------------------------------------------|
-| 命名空间    | `TPF.Editor`                                  |
-| 类型        | `public class BundleBuilder`                  |
-| 适用版本    | Editor 1.1（2026/12/2）新增                   |
-| 许可证      | MIT（源文件 SPDX 标识）                       |
-| 基类        | 未显式声明，隐式继承 `System.Object`          |
-| 接口 / 特性 | 无                                            |
-| 依赖        | 无 `using`；仅隐式依赖基础类型库              |
-| 可空上下文  | 未声明 `#nullable enable`，类内无可空引用注解 |
-| 变更记录    | 见 [CHANGELOG.md](CHANGELOG.md)               |
+| Item | Value |
+| --- | --- |
+| Namespace | `TPF.Editor` |
+| Type | `public class BundleBuilder` |
+| Since | 1.1 (2026-12-02); unchanged in 1.2 |
+| License | MIT (source SPDX header) |
+| Base class | Implicit `System.Object` |
+| Interfaces / attributes | None |
+| Dependencies | No `using`; implicit BCL only |
+| Nullability | No `#nullable enable`, no nullable annotations |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) |
 
-## 类型声明
+## Declaration
 
 ```csharp
 namespace TPF.Editor {
-	public class BundleBuilder {
-		
-	}
+    public class BundleBuilder {
+
+    }
 }
 ```
 
-## 公开成员
+## Public members
 
-源码中没有显式声明任何成员。编译器会为该类生成一个默认的 `public` 无参构造函数（类本身是 `public` 且未声明任何构造函数），因此：
+No members are declared explicitly. The compiler generates a default `public` parameterless constructor because the class is `public` and declares no constructor:
 
-| 成员              | 来源       | 说明                                           |
-|-------------------|------------|------------------------------------------------|
-| `BundleBuilder()` | 编译器生成 | `public` 无参构造函数，可被调用方 `new` 实例化 |
+| Member | Origin | Description |
+| --- | --- | --- |
+| `BundleBuilder()` | Compiler-generated | `public` parameterless constructor; callers can `new` the type |
 
-除此之外，公开成员仅包含从 `System.Object` 继承的 `ToString()`、`Equals(object)`、`GetHashCode()`、`GetType()`。
+The only other public members are those inherited from `System.Object`: `ToString()`, `Equals(object)`, `GetHashCode()`, `GetType()`.
 
-## 类型特征
+## Type characteristics
 
-| 特征                    | 状态 | 影响                                                                           |
-|-------------------------|------|--------------------------------------------------------------------------------|
-| 非 `static`             | 是   | 可实例化、可声明该类型的变量与字段                                             |
-| 非 `sealed`             | 是   | 可被继承；派生类可访问编译器生成的基类构造函数                                 |
-| 非 `abstract`           | 是   | 可直接 `new BundleBuilder()`                                                   |
-| 无 `[InitializeOnLoad]` | 是   | 编辑器加载时不会自动触发任何行为                                               |
-| 空实现                  | 是   | 构造实例不产生副作用：不订阅事件、不读写 `EditorPrefs`、不输出日志、不访问资源 |
+| Trait | State | Effect |
+| --- | --- | --- |
+| Non-`static` | Yes | Instantiable; variables and fields of this type are allowed |
+| Non-`sealed` | Yes | Can be subclassed; derived types can use the generated base constructor |
+| Non-`abstract` | Yes | `new BundleBuilder()` is legal |
+| No `[InitializeOnLoad]` | Yes | Editor load triggers no automatic behavior |
+| Empty implementation | Yes | Construction has no side effects: no event subscriptions, no `EditorPrefs` access, no logging, no resource access |
 
-命名暗示后续可能承载构建相关逻辑，但当前源码未包含任何实现，调用方不应依赖其具备构建能力。
+The name suggests future build-related logic, but 1.2 contains no implementation. Callers must not assume any bundle-building capability. The 1.2 build capability lives in [`VersionControl`](VersionControl.md) / `VersionBuildController` instead.
 
-## 使用示例
+## Usage
 
 ```csharp
 using TPF.Editor;
 
 public static class Example {
-	public static void Run() {
-		BundleBuilder builder = new BundleBuilder();
-	}
+    public static void Run() {
+        BundleBuilder builder = new BundleBuilder();
+    }
 }
 ```
 
-示例只演示类型可实例化。当前版本下 `builder` 没有任何可调用的自定义成员，实例创建后不会改变编辑器状态。
+The example only demonstrates that the type is instantiable. `builder` has no custom members to call, and creating it does not change editor state.
 
-## 编译前提与行为边界
+## Compile prerequisites and boundaries
 
-| 事项                  | 说明                                                                                                                                                     |
-|-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 程序集位置            | 文件本身不引用 `UnityEditor` / `UnityEngine`，放于 Editor 目录下的程序集即可编译；按命名空间归属，仍属编辑器工具集                                       |
-| 与 1.1 其他模块的关系 | 不调用 `EditorIO.Log`、不访问 `EditorPrefsKey.COMPILE_TIME`、与 `CompilationTime` 无交互，因此不受 [EditorIO.md](EditorIO.md) 中低版本分支拼写问题的影响 |
-| 可空注解              | 无 `?` 注解，不触发 CS8632 警告                                                                                                                          |
-| 空类告警              | 部分静态分析器可能对空类给出提示，属于分析器规则而非编译错误                                                                                             |
+| Item | Detail |
+| --- | --- |
+| Assembly placement | The file references neither `UnityEditor` nor `UnityEngine`; it compiles in any editor assembly. By namespace it still belongs to the editor toolset. |
+| Relation to other 1.2 modules | Does not call `EditorIO.Log`, does not touch `EditorPrefsKey` constants, and does not interact with `CompilationTime` or `VersionControl`. It is therefore unaffected by the Unity 6000.4+ gate in [EditorIO.md](EditorIO.md). |
+| Nullable annotations | No `?`, so no CS8632 warning from this file |
+| Empty-class analyzers | Some static analyzers may flag an empty class; this is an analyzer rule, not a compile error |
+| API stability | Unchanged since 1.1; adding members later will change the public surface |
 
-## 相关文档
+## Related documentation
 
-- [EditorIO.md](EditorIO.md)：编辑器日志输出封装。
-- [CompilationTime.md](CompilationTime.md)：编译耗时统计与序号维护。
-- [EditorPrefsKey.md](EditorPrefsKey.md)：`EditorPrefs` 键名常量。
-- [CHANGELOG.md](CHANGELOG.md)：1.0 / 1.1 版本变更记录。
+- [VersionControl.md](VersionControl.md): the 1.2 build pipeline (unrelated to this placeholder).
+- [EditorIO.md](EditorIO.md): editor log wrapper.
+- [CompilationTime.md](CompilationTime.md): compilation timing and serial maintenance.
+- [EditorPrefsKey.md](EditorPrefsKey.md): `EditorPrefs` key constants.
+- [CHANGELOG.md](CHANGELOG.md): version history.
