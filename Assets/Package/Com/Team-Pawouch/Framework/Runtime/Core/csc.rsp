@@ -1,5 +1,3 @@
-﻿# Options
-
--langVersion:12
+﻿-langVersion:12
 -nullable:enable
 -checked
